@@ -1,0 +1,471 @@
+/* Định dạng chung */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url('../backround/z6680848927565_41dc34642f46a362ea3bed982e1f208b.jpg');
+    background-size: cover;
+}
+
+header {
+    position: sticky; /* hoặc fixed nếu muốn */
+    top: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+.main-menu {
+    position: fixed;      /* sticky chứ không phải fixed! */
+    top: 105px;             /* đúng bằng chiều cao header */
+    width: 100%;
+    background-color: #222;
+    padding: 10px 0;
+    text-align: center;
+    z-index: 900;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+.menu-item {
+    position: relative;
+}
+
+.main-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.main-menu ul li {
+    margin: 0 15px;
+}
+
+.main-menu ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px 15px;
+    display: block;
+}
+
+.main-menu ul li a:hover {
+    background-color: #ff6600;
+    border-radius: 5px;
+    color: black;
+}
+
+/* Submenu */
+.submenu {
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    padding: 0;
+    margin: 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s;
+    min-width: 160px;
+    z-index: 1000;
+}
+
+.menu-item:hover .submenu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu li {
+    list-style: none;
+    border-bottom: 1px solid #eee;
+}
+
+.submenu li:last-child {
+    border-bottom: none;
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 20px;
+    color: black !important;
+    background-color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.submenu li a:hover {
+    background-color: #ff6600;
+    color: white;
+}
+
+/* Giới thiệu */
+.hero {
+    font-size: 35px;
+    color: rgb(4, 4, 129);
+    text-align: center;
+}
+
+/* banner poster */
+.banner-slider {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.banner-slider .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    z-index: 0;
+}
+
+.banner-slider .slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.banner-slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Thanh tìm kiếm */
+#formtim {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    padding: 5px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+#tukhoa {
+    width: 200px;
+    padding: 8px;
+    border: none;
+    outline: none;
+}
+
+#btntim {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#btntim:hover {
+    background-color: #e65c00;
+}
+
+/* Định dạng các mục sản phẩm */
+.product {
+    padding: 10px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.product:hover {
+    background-color: #ff6600;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Tiêu đề */
+.section-title {
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: rgb(50, 50, 146);
+}
+
+/* Danh sách sản phẩm */
+.product-container,
+.product-container2,
+.product-container3,
+.product-container4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    padding: 32px 20px;
+    background-color: #fefefe;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Sản phẩm to hơn, đều hơn */
+.product {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: 0 0 8px rgba(0,0,0,0.07);
+    transition: transform 0.18s, box-shadow 0.18s;
+    width: 100%;
+    font-size: 1.1rem;
+}
+.product:hover {
+    background-color: #ff6600;
+    color: white;
+    border-radius: 10px;
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+}
+
+/* Hình ảnh lớn hơn và bo góc */
+.product img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+
+.product img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Footer */
+.footer {
+    background-color: #f8f8f8;
+    color: #333;
+    padding: 40px 20px;
+    border-top: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.footer-column {
+    flex: 1 1 200px;
+    min-width: 200px;
+}
+
+.footer-column h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin: 8px 0;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #333;
+}
+
+.footer-column ul li a:hover {
+    text-decoration: underline;
+    color: #ff6600;
+}
+
+.footer-logo {
+    max-height: 50px;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.social-icons img {
+    width: 35px;
+    height: 35px;
+}
+
+.zalo-icon {
+    width: 50px;
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-column {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+/* Login register */
+#wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login, .register {
+    max-width: 400px;
+    flex-grow: 1;
+    padding: 30px 30px 40px;
+    box-shadow: 0px 0px 17px 2px rgba(250, 249, 249,0.8);
+}
+
+.login {
+    background: rgba(69, 112, 186, 0.8);
+}
+
+.register {
+    background: rgba(146, 115, 231, 0.8);
+}
+
+.heading {
+    font-size: 25px;
+    color: #f5f5f5;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.group {
+    border-bottom: 1px solid #086179;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.input {
+    background: transparent;
+    border: 0;
+    outline: 0;
+    flex-grow: 1;
+    color: #fff;
+}
+
+.input::placeholder {
+    color: #a12828;
+}
+
+.submit {
+    background: transparent;
+    border: 1px solid #f5f5f5;
+    color: #ffff;
+    width: 100%;
+    padding: 6px 10px;
+}
+
+.submit:hover {
+    border: 1px solid #4d0f56;
+}
+/* Form liên hệ riêng */
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.contact-form h2 {
+    text-align: center;
+    color: #ff6600;
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: #ff6600;
+}
+
+.contact-form button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    margin: auto;
+}
+
+.contact-form button:hover {
+    background: #e65c00;
+}
+.hero {
+    margin-top: 60px; /* hoặc padding-top: 60px; */
+}
